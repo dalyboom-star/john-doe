@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John Doe | Real Estate — Chicago</title>
+<meta name="description" content="DWY Media — Chicago real estate specialist. Free home valuation, featured listings, expert local guidance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent: #047c0c;
+  --bg: #ffffff;
+  --surface: #F8F9FB;
+  --surface2: #ECEEF2;
+  --border: rgba(0,0,0,0.08);
+  --text: #0F1117;
+  --text2: #5A5F72;
+  --text3: #9299AD;
+  --nav-bg: #ffffff;
+  --hero-bg: #F8F9FB;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  padding-bottom: 56px;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+  height: 60px;
+}
+
+.nav-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.nav-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text2);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+.nav-links a.active {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.nav-cta-btn {
+  background: var(--accent);
+  color: #fff !important;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+section {
+  padding: 72px 0;
+}
+
+section + section {
+  border-top: 1px solid var(--border);
+}
+
+.hero {
+  background: var(--hero-bg);
+  border-top: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  gap: 48px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  background: rgba(4, 124, 12, 0.1);
+  color: var(--accent);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+.hero h1 em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.hero p {
+  font-size: 18px;
+  color: var(--text2);
+  margin-bottom: 32px;
+  font-weight: 300;
+}
+
+.cta-group {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  display: inline-block;
+  transition: opacity 0.2s;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  padding: 14px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 15px;
+  display: inline-block;
+  transition: border-color 0.2s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+}
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.stat-item {
+  text-align: left;
+}
+
+.stat-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--text);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.hero-image-placeholder {
+  background: var(--surface2);
+  border-radius: 16px;
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-image-placeholder svg {
+  width: 80px;
+  height: 80px;
+  opacity: 0.3;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-header h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 38px);
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.section-header p {
+  font-size: 17px;
+  color: var(--text2);
+  font-weight: 300;
+}
+
+.listings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+}
+
+.listing-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s;
+  cursor: pointer;
+  background: var(--bg);
+}
+
+.listing-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(4, 124, 12, 0.3);
+}
+
+.listing-image {
+  background: var(--surface2);
+  aspect-ratio: 16/11;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.listing-image svg {
+  width: 48px;
+  height: 48px;
+  opacity: 0.2;
+}
+
+.listing-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fff;
+}
+
+.badge-for-sale {
+  background: var(--accent);
+}
+
+.badge-new {
+  background: #16A34A;
+}
+
+.badge-hot {
+  background: #DC2626;
+}
+
+.badge-sold {
+  background: var(--text3);
+}
+
+.listing-content {
+  padding: 20px;
+}
+
+.listing-price {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.listing-address {
+  font-size: 15px;
+  color: var(--text2);
+  margin-bottom: 12px;
+}
+
+.listing-specs {
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--text3);
+}
+
+.trust-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.trust-card {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 28px;
+  text-align: center;
+}
+
+.trust-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.trust-card p {
+  font-size: 14px;
+  color: var(--text2);
+  font-weight: 300;
+}
+
+.about-content {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.agent-photo {
+  background: var(--surface2);
+  border-radius: 16px;
+  aspect-ratio: 1;
+  max-width: 240px;
+  margin: 0 auto 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.agent-photo svg {
+  width: 80px;
+  height: 80px;
+  opacity: 0.3;
+}
+
+.about-content h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.about-content .title {
+  text-align: center;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 17px;
+  margin-bottom: 32px;
+}
+
+.bio {
+  font-size: 16px;
+  color: var(--text2);
+  line-height: 1.8;
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+.credentials {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 32px 0;
+  flex-wrap: wrap;
+}
+
+.credential-badge {
+  background: var(--surface);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  margin: 40px 0;
+}
+
+.metric-card {
+  background: var(--surface);
+  padding: 24px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.metric-value {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.metric-label {
+  font-size: 13px;
+  color: var(--text2);
+}
+
+.cta-center {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.valuation-container {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.step-indicator {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  color: var(--text3);
+  transition: all 0.3s;
+}
+
+.step-circle.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.step-circle.completed {
+  background: var(--accent);
+  color: #fff;
+}
+
+.form-step {
+  display: none;
+}
+
+.form-step.active {
+  display: block;
+  animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--bg);
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin-top: 32px;
+}
+
+.btn-back {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.btn-next,
+.btn-submit {
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 32px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 15px;
+  transition: opacity 0.2s;
+}
+
+.btn-next:hover,
+.btn-submit:hover {
+  opacity: 0.9;
+}
+
+.success-state {
+  display: none;
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.success-state.show {
+  display: block;
+  animation: fadeIn 0.5s;
+}
+
+.success-state svg {
+  width: 64px;
+  height: 64px;
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+
+.success-state h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.success-state p {
+  color: var(--text2);
+  font-size: 16px;
+}
+
+.contact-container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.info-card {
+  background: var(--surface);
+  padding: 24px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.info-card h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.info-card p {
+  color: var(--text);
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.info-card a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #25D366;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  margin-top: 24px;
+  transition: opacity 0.2s;
+}
+
+.whatsapp-link:hover {
+  opacity: 0.9;
+}
+
+.whatsapp-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #25D366;
+  color: #fff;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  z-index: 999;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.pulse-dot {
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.5; }
+}
+
+.whatsapp-close {
+  position: absolute;
+  right: 16px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-section {
+  display: none;
+}
+
+.page-section.active {
+  display: block;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface2) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 6px;
+  opacity: 1;
+  transition: opacity 0.3s;
+}
+
+.skeleton.loaded {
+  opacity: 0;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: var(--nav-bg);
+    flex-direction: column;
+    padding: 20px 32px;
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+  }
+  
+  .nav-links.show {
+    display: flex;
+  }
+  
+  .hamburger {
+    display: block;
+  }
+  
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  
+  .stats-bar {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .listings-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .trust-strip {
+    grid-template-columns: 1fr;
+  }
+  
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .contact-info {
+    grid-template-columns: 1fr;
+  }
+  
+  .cta-group {
+    flex-direction: column;
+  }
+  
+  .btn-primary,
+  .btn-ghost {
+    width: 100%;
+    text-align: center;
+  }
+  
+  section {
+    padding: 48px 0;
+  }
+  
+  .container {
+    padding: 0 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" onclick="showPage('page-home')">DWY Media</a>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a onclick="showPage('page-home')" class="nav-link active" data-page="page-home">Home</a></li>
+      <li><a onclick="showPage('page-about')" class="nav-link" data-page="page-about">About</a></li>
+      <li><a onclick="showPage('page-listings')" class="nav-link" data-page="page-listings">Listings</a></li>
+      <li><a onclick="showPage('page-valuation')" class="nav-link" data-page="page-valuation">Valuation</a></li>
+      <li><a onclick="showPage('page-contact')" class="nav-link" data-page="page-contact">Contact</a></li>
+      <li><a onclick="showPage('page-valuation')" class="nav-cta-btn">Free Valuation →</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div id="page-home" class="page-section active">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Chicago Real Estate Expert</span>
+          <h1>Find Your Next <em>Home</em> at the Speed of Light</h1>
+          <p>Hyper-local expertise meets cutting-edge tech. We close faster, negotiate harder.</p>
+          <div class="cta-group">
+            <a class="btn-primary" onclick="showPage('page-listings')">Browse Properties</a>
+            <a class="btn-ghost" onclick="showPage('page-valuation')">Free Valuation</a>
+          </div>
+          <div class="stats-bar">
+            <div class="stat-item">
+              <span class="stat-number">320+</span>
+              <span class="stat-label">Homes Sold</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">99%</span>
+              <span class="stat-label">Client Satisfaction</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">18d</span>
+              <span class="stat-label">Avg. Days on Market</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-image-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <h2>Featured Listings</h2>
+        <p>Handpicked properties that won't last long</p>
+      </div>
+      <div class="listings-grid">
+        <div class="listing-card">
+          <div class="listing-image">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            <span class="listing-badge badge-for-sale">For Sale</span>
+          </div>
+          <div class="listing-content">
+            <div class="listing-price">$875,000</div>
+            <div class="listing-address">4218 Barton Creek Blvd, Chicago</div>
+            <div class="listing-specs">
+              <span>4 beds</span>
+              <span>3 baths</span>
+              <span>2,640 sqft</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="listing-card">
+          <div class="listing-image">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            <span class="listing-badge badge-new">New</span>
+          </div>
+          <div class="listing-content">
+            <div class="listing-price">$549,000</div>
+            <div class="listing-address">512 Oak Street #3B, Chicago</div>
+            <div class="listing-specs">
+              <span>3 beds</span>
+              <span>2 baths</span>
+              <span>1,480 sqft</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="listing-card">
+          <div class="listing-image">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            <span class="listing-badge badge-hot">Hot</span>
+          </div>
+          <div class="listing-content">
+            <div class="listing-price">$1,295,000</div>
+            <div class="listing-address">9901 Lakeside Drive, Chicago</div>
+            <div class="listing-specs">
+              <span>5 beds</span>
+              <span>4 baths</span>
+              <span>4,100 sqft</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-strip">
+        <div class="trust-card">
+          <h3>Speed-First Process</h3>
+          <p>From first showing to closing in record time. Our streamlined system eliminates delays and keeps you moving forward.</p>
+        </div>
+        <div class="trust-card">
+          <h3>Data-Backed Pricing</h3>
+          <p>No guesswork. We use advanced market analytics and comparative data to price your home competitively and accurately.</p>
+        </div>
+        <div class="trust-card">
+          <h3>Always Reachable</h3>
+          <p>Text, call, or message anytime. We're committed to responding within minutes, not hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="page-about" class="page-section">
+  <section>
+    <div class="container">
+      <div class="about-content">
+        <div class="agent-photo">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="
